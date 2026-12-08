@@ -1,0 +1,153 @@
+HOUSTON ODOR PROS — conversion improvements — December 8, 2026
+Status: implemented and tested locally; no commit, push or deployment.
+
+1. Existing project and service inventory
+Static HTML/CSS/JavaScript, Vercel clean URLs, /api/estimate Node handler,
+Resend email acceptance, server-side Pushover notifications. No package.json,
+framework build, package install, paid service, or new third-party script added.
+Clean starting commit f3124ba111e86804714d383c20d63b3329fa3477.
+Read-only production checks: homepage, Pet, site-config.js, script.js and texas.css
+returned 200 and matched the starting checkout after newline normalization.
+
+All six existing service pages improved:
+/pet-odor-removal-houston
+/smoke-odor-removal-houston
+/cooking-odor-removal-houston
+/vehicle-odor-removal-houston
+/real-estate-odor-removal-houston
+/boat-rv-odor-removal-houston
+/marijuana-odor-removal-houston remains a redirect to Smoke; no duplicate created.
+Mold legacy redirects remain unchanged; no mold remediation/restoration service added.
+The separate /odor-removal-houston estimate page and /services directory remain.
+
+2. Location coverage
+/service-area is the existing location page; no individual city pages were found
+or created. It receives the same mobile contact bar, pointing to the existing
+estimate landing page and form. Existing coverage text is unchanged.
+Verified existing explicit core coverage: Houston, Katy, Sugar Land, The Woodlands,
+Spring, Cypress, Pearland, Richmond, Humble, Tomball, Conroe, plus existing named
+communities already in the site. Missouri City was not explicitly listed and has
+not been added. Existing regional limitations and travel-fee wording are retained.
+
+3. Form preservation and placement
+All original form fields, labels, requirements, options, buttons and designs remain.
+The original homepage, chat, landing and Boat/RV form markup is preserved.
+Five service pages reuse the unchanged landing form immediately after the hero.
+scripts/sync-service-estimates.cjs takes that existing form as the single markup
+source. Run `node scripts/sync-service-estimates.cjs` from the repository root if
+the source component is intentionally changed later. No runtime fetch or iframe.
+The relevant existing Odor type option is selected on each service page; customers
+can change it. Boat/RV retains its distinct original fields and form, moved intact
+after its hero. There is one estimate form per service page, no duplicate IDs.
+All continue using the same submitLead and /api/estimate flow. Neither API handler,
+email delivery logic, Pushover logic, fields nor notification payloads were changed.
+script.js only adds a protected observation event after confirmed API acceptance.
+The successful redirect stays /thank-you; its noindex,follow is untouched.
+
+4. Conversion access and property content
+Mobile/tablet bottom bar (up to 900px): Call Now -> tel:+17134444742 and
+Get Free Estimate -> existing local form, or the existing landing form where the
+current page has no form. The header Free Estimate still links to its separate URL.
+Native anchors remain usable without JavaScript. Mobile safe-area padding and
+reserved bottom space are included; no script-inserted layout shift.
+The bar hides when a form/footer is visible, when a form control is focused, or
+when navigation/chat is open. Chat controls are positioned above the reserved bar.
+Service hero/sidebar estimate CTAs scroll to the existing form. Existing service
+headlines, content, metadata, logo, colors, fonts and imagery are retained.
+Real Estate & Rentals adds guidance for listing/selling/open houses, tenant turnover,
+apartments/condos, agents/Realtors, landlords, remote owners, property managers,
+investors, homeowners and apartment management. Pet urine, cigarette/marijuana,
+previous-tenant and residual stale/musty odor concerns are contextualized without
+invented guarantees, prices, reviews, certifications, response times or outcomes.
+Ongoing moisture/active mold is explicitly outside residual odor treatment.
+
+5. Tracking status and implementation
+Observed production and checkout HOUSTON_CONFIG: googleTagId empty, tawkEmbedUrl empty.
+No configured GA4 measurement ID, Ads tag/destination, GTM container, or additional
+tracking provider was installed. No Denver or LA IDs were used.
+lead-enhancements.js defaults to a local dataLayer queue with events:
+  hop_phone_click — page/mobile_bar placement; not a completed call or lead.
+  hop_estimate_click — page/mobile_bar placement; never a lead conversion.
+  hop_generate_lead — only after /api/estimate returns successful acceptance and ID.
+No conversions on submit attempts, invalid/failed forms, estimate clicks, or
+Thank You page views. The same accepted provider ID is deduplicated in memory and
+sessionStorage. Different genuine accepted submissions remain separate leads.
+No names, phone/email, address, message, chat history or query string is sent in
+these custom tracking events. Provider ID is used only for optional Ads dedupe.
+Existing URL tracking remains; allowlisted gclid/gbraid/wbraid/UTM parameters are
+retained for this browser session and carried across same-origin links without
+overwriting a destination's own parameters. A new tagged arrival replaces earlier
+stored campaign attribution. Storage blocking degrades gracefully to page-local
+attribution. The original pageUrl lead payload remains unchanged.
+
+Manual configuration required — choose ONE collection route:
+A. GTM: provide/verify Houston's container and measurement destinations first.
+   Map hop_generate_lead to GA4 generate_lead / Ads lead conversion as intended.
+   Use page_path, method, placement as appropriate. Do not enable direct mode too.
+B. Existing Google tag hook: provide a verified Houston googleTagId. Set optional
+   HOUSTON_CONFIG.leadTrackingTransport = 'gtag' to emit GA4 event names directly
+   (generate_lead, phone_click, estimate_click) through the existing tag.
+   For a direct Ads lead action, supply Houston's verified
+   HOUSTON_CONFIG.googleAdsLeadSendTo = 'AW-<account>/<lead-label>'. This is only
+   a documented placeholder, NOT a configured ID. transaction_id uses acceptance ID.
+   No new Ads ID/label has been invented or configured.
+Choose either a direct Ads lead action OR importing GA4 generate_lead as the primary
+Ads lead conversion; do not count both as primary for the same accepted request.
+Do not mark automatic form_submit, estimate_click, phone_click or Thank You page
+views as successful-form key events. Review any future enhanced-measurement/GTM
+rules for overlap before enabling. Respect the account's existing consent setup.
+Use Google Ads website call conversion configuration/forwarding numbers and an
+appropriate call-duration threshold for actual calls. Click-to-call telemetry is
+not proof of dialing, a connected call, a sale, or a qualified customer.
+No phone forwarding, call reporting, GA4 DebugView or Ads conversion receipt was
+verified because Houston measurement configuration is not yet supplied/installed.
+Official reference:
+https://developers.google.com/analytics/devguides/collection/ga4/reference/events
+https://support.google.com/google-ads/answer/6095883
+https://support.google.com/google-ads/answer/6095878
+
+6. Files changed
+HTML: index.html, odor-removal-houston.html, pet-odor-removal-houston.html,
+smoke-odor-removal-houston.html, cooking-odor-removal-houston.html,
+vehicle-odor-removal-houston.html, real-estate-odor-removal-houston.html,
+boat-rv-odor-removal-houston.html, service-area.html, services/index.html,
+about.html, faq.html. Additional non-service pages receive only shared mobile
+contact markup/body spacing and refreshed shared asset URLs.
+CSS: texas.css — scoped form-section placement and mobile CTA/clearance rules.
+JS: script.js — non-blocking accepted-lead observation only.
+New: lead-enhancements.js, scripts/sync-service-estimates.cjs, tests/cro.cjs,
+CRO-REPORT.txt (this report).
+No changes to site-config.js, APIs, sitemap(s), robots, redirects, canonical URLs,
+structured data, titles/descriptions, original logos/images, or Thank You HTML.
+
+7. Verification performed
+All six Node suites pass: site-checks, share-preview, estimate-api, chatbot,
+visitor, cro. JavaScript syntax checks and git diff --check pass.
+Static checks preserve 14 documents, four schema blocks, Houston-only contact data,
+13 public pages' sharing metadata, existing SEO and local references.
+Form component equality checked against original fields/markup; backend/config and
+Thank You equality checked against HEAD. Tests use mocked provider responses only.
+Browser: every service page plus /, /services, /odor-removal-houston, /service-area
+at 320px, 768px, 1440px: no horizontal overflow, correct phone, local form targets,
+one service form each, relevant default service selection. Directory anchor issue
+found and fixed. Mobile bar hides on desktop, clears forms/menu/footer; scrolling
+lands the focused estimate form below the header. Tested sticky tel URL, not an
+actual connected telephone call. No runtime console errors observed.
+All six service forms submitted locally with mock email acceptance and reached
+/thank-you. Required validation and simulated email rejection retain fallback
+call/email instructions. No live lead, email or Pushover notification was sent.
+Browser navigation preserves dummy campaign parameters to the estimate form.
+Tracking tests verify only accepted leads, same-ID suppression, failure isolation,
+one transport, no contact/query leakage, and non-conversion click events.
+No package-defined build/lint commands exist; no dependencies added.
+
+8. Limits and next steps
+This is a local implementation; production remains at the prior deployed version.
+Preview: http://127.0.0.1:8097/real-estate-odor-removal-houston
+Actual provider inbox/push delivery and actual connected calls were not retested.
+Actual Ads/GA4/GTM receipt and account-side deduplication remain unverified until
+Houston IDs/destinations are configured and Tag Assistant/DebugView tests run.
+No field Core Web Vitals or conversion-rate improvement is established by local
+checks. Changes are designed to reduce contact friction; measure accepted estimates,
+qualified connected calls and eventual customers by campaign/service after launch.
+No Lighthouse score, ranking increase or paying-customer increase is claimed.

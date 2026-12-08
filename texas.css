@@ -1,4 +1,17 @@
 /* Houston design system: local business content, spacious nature-inspired presentation. */
+.mobile-lead-bar { display:none; }
+.service-estimate { background:#EAF6FB; }
+.service-estimate .split { align-items:start; }
+.service-estimate .form-wrap { min-width:0; }
+#estimate { scroll-margin-top:140px; }
+@media(max-width:900px) {
+  body.has-mobile-lead-bar { padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-lead-bar { display:grid; grid-template-columns:1fr 1.3fr; gap:10px; position:fixed; z-index:60; left:0; right:0; bottom:0; padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background:#fff; border-top:1px solid #CFE4F0; box-shadow:0 -4px 18px rgba(9,39,105,.1); }
+  .mobile-lead-bar .btn { min-height:54px; padding:14px 10px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:.82rem; }
+  .mobile-lead-bar.is-obscured { visibility:hidden; pointer-events:none; }
+  body.has-mobile-lead-bar .chat-button { bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body.has-mobile-lead-bar .chat-box { bottom:calc(160px + env(safe-area-inset-bottom, 0px)); max-height:calc(100dvh - 185px - env(safe-area-inset-bottom, 0px)); }
+}
 :root {
   --ink:#092769; --body:#415875; --muted:#516580; --blue:#086B9F;
   --cyan:#00AFE0; --green:#507E37; --lime:#82D500; --sky:#EAF6FB;

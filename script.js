@@ -129,6 +129,14 @@ async function submitLead({ form, source, chatHistory = [] }) {
   if (!response.ok) {
     throw new Error(result.error || "Could not send request.");
   }
+  // Analytics observes confirmed acceptance only; it cannot affect the lead flow.
+  try {
+    if (result.ok === true && typeof result.id === "string" && result.id) {
+      window.dispatchEvent(new CustomEvent("houston:lead-accepted", {
+        detail: { id: result.id, source }
+      }));
+    }
+  } catch { /* Tracking is optional; email and notifications use the existing backend. */ }
   return result;
 }
 
